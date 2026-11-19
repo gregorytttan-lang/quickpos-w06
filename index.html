@@ -395,7 +395,7 @@ input{font-family:'DM Sans',sans-serif;outline:none}
 
 <script>
 // ── CONSTANTS ──────────────────────────────────────────────────────────────────
-const APP_VERSION = "2026-10-18-v32"; // bump on every deploy: lets devices auto-refresh to the latest version
+const APP_VERSION = "2026-11-19-v33"; // bump on every deploy: lets devices auto-refresh to the latest version
 const PAYNOW_UEN = "53155285C";
 const STALL_KEY_PREFIX = "w06";              // localStorage namespace
 const RECOVERY_HOURS = 2;                    // active orders disappear after this
@@ -2865,9 +2865,23 @@ function saveDailyToSheets(){
 
 function savePayoutToSheets(p){
   const data = {type:"payout", date:p.date, supplier:p.supplier, item:p.item, amount:p.amount, notes:p.notes||""};
-  fetch(SHEETS_URL, {method:"POST", body:JSON.stringify(data)})
-    .then(()=>{ toast("✅ Payout saved to Google Sheets!"); })
+  postToSheets(data)
+    .then(res=>{ if(res === "unauthorized") toast("🔒 Log in as staff to save to Sheets","#DC2626"); else toast("✅ Payout saved to Google Sheets!"); })
     .catch(()=>toast("❌ Failed to connect.","#DC2626"));
+}
+
+// Sends one row to the Google Sheet script, with proof that a staff member is
+// logged in (a short-lived Firebase ID token). The script checks it and refuses
+// rows from anyone else. Resolves "unauthorized" when there is no staff login or
+// the script refuses; otherwise "ok". Rejects only when offline / unreachable.
+async function postToSheets(payload){
+  const user = firebase.auth().currentUser;
+  if(!isStaff() || !user) return "unauthorized";
+  const idToken = await user.getIdToken();
+  const res = await fetch(SHEETS_URL, {method:"POST", body:JSON.stringify({...payload, idToken})});
+  let status = "ok";
+  try{ const j = JSON.parse(await res.text()); if(j && j.status === "unauthorized") status = "unauthorized"; }catch(e){}
+  return status;
 }
 
 function sendWhatsApp(){
@@ -3866,7 +3880,8 @@ async function flushSync(){
     for(const it of q){
       if(it.synced) continue;
       try{
-        await fetch(SHEETS_URL, {method:"POST", body:JSON.stringify(it.payload)});
+        const res = await postToSheets(it.payload);
+        if(res === "unauthorized") break;   // not logged in as staff: keep it queued, retry after login
         it.synced=true; it.syncedAt=Date.now();
         _saveQueue(q);                 // persist after each success (survives a mid-flush drop)
       }catch(e){ break; }              // likely offline again — stop, retry later
