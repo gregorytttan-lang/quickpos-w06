@@ -49,6 +49,13 @@
         ".read": true,
         ".write": "!data.exists() && newData.exists() && $id.matches(/^ORD-[A-Z0-9]{1,8}$/) && newData.child('id').val() === $id && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('createdAt').isNumber() && (newData.child('status').val() === 'paid' || newData.child('status').val() === 'unpaid' || newData.child('status').val() === 'collected')",
         "remarks": { ".validate": "newData.isString() && newData.val().length <= 300" },
+        "queueNo": { ".validate": "newData.isNumber()" },
+        "items": {
+          "$i": {
+            "name": { ".validate": "newData.isString() && newData.val().length <= 120 && !newData.val().contains('<') && !newData.val().contains('>')" },
+            "qty":  { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 100" }
+          }
+        },
         "collectAt": { ".validate": "newData.isNumber()" },
         "preorderPlates": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20" }
       }

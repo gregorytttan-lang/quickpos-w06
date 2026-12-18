@@ -395,7 +395,7 @@ input{font-family:'DM Sans',sans-serif;outline:none}
 
 <script>
 // ── CONSTANTS ──────────────────────────────────────────────────────────────────
-const APP_VERSION = "2026-11-19-v33"; // bump on every deploy: lets devices auto-refresh to the latest version
+const APP_VERSION = "2026-12-18-v34"; // bump on every deploy: lets devices auto-refresh to the latest version
 const PAYNOW_UEN = "53155285C";
 const STALL_KEY_PREFIX = "w06";              // localStorage namespace
 const RECOVERY_HOURS = 2;                    // active orders disappear after this
@@ -1318,6 +1318,36 @@ function setQueueTimeLine(o, waitMins){
   if(o && o.collectAt) el.textContent = "⏰ Pre-order: please collect at " + tme(o.collectAt);
   else if(waitMins) el.textContent = "⏱️ Est. wait: ~" + waitMins + " min" + (waitMins !== 1 ? "s" : "");
   else el.textContent = "";
+}
+
+// ── ORDER CLEANING ────────────────────────────────────────────────────────────
+// Customers write their own orders, so an order from Firebase can't be trusted:
+// a fake one could hide code in an item name that would run on the staff tablet.
+// Every order is cleaned before staff screens use it: characters that could
+// start code are swapped for look-alikes, and number fields are forced to numbers.
+const ORDER_NUM_FIELDS = ["queueNo","total","createdAt","paidAt","collectAt","collectedAt","cancelledAt",
+  "verifiedAt","preorderPlates","paymentElapsedSecs","takeawayCharge"];
+function cleanText(s){
+  return s.replace(/[<>"'`\\]/g, c => ({"<":"‹", ">":"›", '"':"”", "'":"’", "`":"ˋ", "\\":"/"})[c]);
+}
+function cleanDeep(v){
+  if(typeof v === "string") return cleanText(v);
+  if(Array.isArray(v)) return v.map(cleanDeep);
+  if(v && typeof v === "object"){
+    const out = {};
+    Object.keys(v).forEach(k => { out[cleanText(k)] = cleanDeep(v[k]); });
+    return out;
+  }
+  return v;
+}
+function toNum(x){ const n = Number(x); return (x == null || !isFinite(n)) ? null : n; }
+function cleanOrder(o){
+  if(!o || typeof o !== "object") return null;
+  const c = cleanDeep(o);
+  c.id = String(c.id || "").replace(/[^A-Za-z0-9_-]/g, "");
+  ORDER_NUM_FIELDS.forEach(f => { if(f in c) c[f] = toNum(c[f]); });
+  c.items = Array.isArray(c.items) ? c.items.filter(i => i && typeof i === "object").map(i => ({...i, qty: toNum(i.qty) || 0, ...("price" in i ? {price: toNum(i.price)} : {})})) : [];
+  return c;
 }
 
 // ── CHAT (one conversation per order, stored at messages/<orderId>) ──────────
@@ -3772,7 +3802,7 @@ function startOrdersListener(){
   _ordersQuery = db.ref("orders").orderByChild("createdAt").startAt(_todayStartMs);
   _ordersQuery.on("value", snap=>{
     const data = snap.val();
-    orders = data ? Object.values(data) : [];
+    orders = data ? Object.values(data).map(cleanOrder).filter(Boolean) : [];
 
     // Detect new orders
     if(!isFirstLoad){
