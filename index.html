@@ -538,6 +538,9 @@ const SIDE = {id:"side",label:"Add a side? (choose any)",required:false,multi:tr
 
 const DEFAULT_MENU = [
   {id:"c1",name:"Chicken Mains",emoji:"🍗",items:[
+    {id:"m14",name:"Seoul Fire Grilled Chicken",isNew:true,price:5.50,desc:"🌶️ Spicy • Grilled chicken in spicy Korean chilli sauce • Served with rice & fresh garden salad",modifiers:[SIDE,SOUP]},
+    {id:"m15",name:"Soya Glazed Grilled Chicken",isNew:true,price:5.80,desc:"Grilled chicken in a savoury garlic soya glaze • Served with rice & fresh garden salad",modifiers:[SIDE,SOUP]},
+    {id:"m13",name:"Smoky Barbecue Chicken",isNew:true,price:5.50,desc:"Chicken in smoky barbecue sauce • Served with crispy fries & fresh garden salad",modifiers:[SIDE,SOUP]},
     {id:"m4",name:"Mexican Chicken",price:6.00,desc:"Bold Mexican-style grilled boneless chicken leg • Creamy mashed potatoes • Zesty black pepper sauce • Rich cheese sauce • Garden salad",modifiers:[SIDE,SOUP]},
     {id:"m1",name:"Chicken Cutlet",price:5.00,desc:"⭐ MOST ORDERED • Golden crispy chicken cutlet • Served with crispy fries & fresh garden salad • Ready in 10-15 mins",modifiers:[SIDE,SOUP]},
     {id:"m2",name:"Grilled Boneless Chicken Leg",price:5.30,desc:"Tender grilled boneless chicken leg • Creamy mashed potatoes • Rich brown sauce • Fresh garden salad — A complete satisfying meal!",modifiers:[SIDE,SOUP]},
@@ -547,13 +550,12 @@ const DEFAULT_MENU = [
     {id:"m8",name:"Mexican Chicken Cutlet",price:6.00,desc:"Golden crispy chicken cutlet with bold Mexican seasoning • Served with crispy fries & garden salad",modifiers:[SIDE,SOUP]},
     {id:"m11",name:"Salted Egg Chicken Cutlet",price:6.20,desc:"Golden Salted Egg Chicken Cutlet • Crispy golden-brown chicken cutlet drizzled with rich creamy salted egg yolk sauce • Served with crunchy golden fries & refreshing side salad",modifiers:[SIDE,SOUP]},
     {id:"m12",name:"Buttermilk Fried Chicken Set",price:5.80,img:"./buttermilk-chicken.jpg",desc:"Golden fried chicken smothered in creamy buttermilk sauce • Served with crispy fries & fresh garden salad",modifiers:[SIDE,SOUP]},
-    {id:"m13",name:"Smoky Barbecue Chicken",price:5.50,desc:"Chicken in smoky barbecue sauce • Served with crispy fries & fresh garden salad",modifiers:[SIDE,SOUP]},
-    {id:"m14",name:"Seoul Fire Grilled Chicken",price:5.50,desc:"🌶️ Spicy • Grilled chicken in spicy Korean chilli sauce • Served with rice & fresh garden salad",modifiers:[SIDE,SOUP]},
-    {id:"m15",name:"Soya Glazed Grilled Chicken",price:5.80,desc:"Grilled chicken in a savoury garlic soya glaze • Served with rice & fresh garden salad",modifiers:[SIDE,SOUP]},
-    {id:"v1",name:"Value Chicken Sausage Butter Rice Set",price:3.00,desc:"Great value! • Fragrant butter rice • 2 juicy chicken sausages • Sunny side up egg — Perfect quick meal!"},
-    {id:"v2",name:"Value Chicken Sausage Spaghetti Set",price:3.00,desc:"Great value! • Al dente spaghetti in black pepper sauce • 2 juicy chicken sausages — Quick & filling!"},
+    {id:"v1",name:"Value Chicken Sausage Butter Rice Set",price:3.00,desc:"Great value! • Fragrant butter rice • 2 juicy chicken sausages • Sunny side up egg — Perfect quick meal!",modifiers:[SIDE,SOUP]},
+    {id:"v2",name:"Value Chicken Sausage Spaghetti Set",price:3.00,desc:"Great value! • Al dente spaghetti in black pepper sauce • 2 juicy chicken sausages — Quick & filling!",modifiers:[SIDE,SOUP]},
   ]},
   {id:"c2",name:"Fish Mains",emoji:"🐟",items:[
+    {id:"f12",name:"Seoul Fire Grilled Fish",isNew:true,price:5.80,desc:"🌶️ Spicy • Grilled fish in spicy Korean chilli sauce • Served with rice & fresh garden salad",modifiers:[SIDE,SOUP]},
+    {id:"f13",name:"Soya Glazed Grilled Fish",isNew:true,price:5.80,desc:"Grilled fish in a savoury garlic soya glaze • Served with rice & fresh garden salad",modifiers:[SIDE,SOUP]},
     {id:"f2",name:"Fish & Chips",price:5.30,desc:"⭐ Classic Favourite • Golden crispy fish fillet • Served with crispy fries, fresh salad & tangy tartar sauce",modifiers:[SIDE,SOUP]},
     {id:"f4",name:"Grilled Fish Butter Rice",price:5.50,desc:"Tender grilled fish fillet • Fragrant butter rice • Fresh garden salad • Zesty black pepper sauce",modifiers:[SIDE,SOUP]},
     {id:"f5",name:"Grilled Fish Spaghetti",price:6.80,desc:"Tender grilled fish fillet • Al dente spaghetti • Fresh garden salad • Zesty black pepper sauce — A premium combination!",modifiers:[{id:"sauce",label:"Choose your sauce",required:true,options:[{name:"Mushroom Cream",price:0},{name:"Chicken Bolognese",price:0}]},SIDE,SOUP]},
@@ -562,16 +564,14 @@ const DEFAULT_MENU = [
     {id:"f9",name:"Sweet & Sour Cocktail Fish Set",price:5.50,desc:"Crunchy breadcrumb-fried fish • Our special sweet & sour cocktail sauce • Served with hot crispy fries & fresh garden salad",modifiers:[SIDE,SOUP]},
     {id:"f10",name:"Mushroom Fish Set (with Egg)",price:6.00,img:"./mushroom-fish.jpg",desc:"Grilled fish in creamy mushroom sauce with fragrant rice and a sunny-side-up egg • Egg included — save 20¢! • Fresh garden salad",modifiers:[SIDE,SOUP]},
     {id:"f11",name:"Golden Fried Dory with Spaghetti",price:6.00,img:"./dory-spaghetti.jpg",desc:"Crispy golden-fried dory fillet with al dente spaghetti & fresh garden salad • Choose your sauce!",modifiers:[{id:"sauce",label:"Choose your spaghetti sauce",required:true,options:[{name:"Mushroom Cream",price:0},{name:"Chicken Bolognese",price:0}]},SIDE,SOUP]},
-    {id:"f12",name:"Seoul Fire Grilled Fish",price:5.80,desc:"🌶️ Spicy • Grilled fish in spicy Korean chilli sauce • Served with rice & fresh garden salad",modifiers:[SIDE,SOUP]},
-    {id:"f13",name:"Soya Glazed Grilled Fish",price:5.80,desc:"Grilled fish in a savoury garlic soya glaze • Served with rice & fresh garden salad",modifiers:[SIDE,SOUP]},
   ]},
   {id:"c3",name:"French Tacos & Spaghetti",emoji:"🌮",items:[
     {id:"t1",name:"Taco — Chicken",price:6.80,desc:"Soft flour tortilla filled with seasoned chicken • Melted cheese • Served with crispy fries",modifiers:[CHEESE_FRIES]},
     {id:"t2",name:"Taco — Fish",price:7.00,desc:"Soft flour tortilla filled with golden crispy fish • Melted cheese • Served with crispy fries",modifiers:[CHEESE_FRIES]},
     {id:"t3",name:"Taco — Beef",price:7.00,desc:"🏆 Chef's Recommendation • Soft flour tortilla filled with seasoned beef • Melted cheese • Served with crispy fries",modifiers:[CHEESE_FRIES]},
     {id:"t4",name:"Taco — Crispy Chicken",price:6.80,desc:"⭐ MOST ORDERED • Soft flour tortilla filled with extra crispy chicken • Melted cheese • Served with crispy fries",modifiers:[CHEESE_FRIES]},
-    {id:"sp1",name:"Spaghetti — Chicken Bolognese",price:4.90,desc:"Al dente spaghetti • Rich savoury chicken bolognese sauce — Hearty & satisfying!"},
-    {id:"sp2",name:"Spaghetti — Mushroom Cream",price:4.90,desc:"Al dente spaghetti • Creamy mushroom cream sauce — Smooth, rich & comforting!"},
+    {id:"sp1",name:"Spaghetti — Chicken Bolognese",price:4.90,desc:"Al dente spaghetti • Rich savoury chicken bolognese sauce — Hearty & satisfying!",modifiers:[SIDE,SOUP]},
+    {id:"sp2",name:"Spaghetti — Mushroom Cream",price:4.90,desc:"Al dente spaghetti • Creamy mushroom cream sauce — Smooth, rich & comforting!",modifiers:[SIDE,SOUP]},
   ]},
   {id:"c4",name:"Snacks Take & Go",emoji:"🍿",items:[
     {id:"sn1",name:"Hash Brown (3 pcs)",price:2.00,desc:"Golden crispy hash brown • Ready immediately — Perfect snack!"},
@@ -601,18 +601,19 @@ const DEFAULT_MENU = [
 ];
 // ── STATE ───────────────────────────────────────────────────────────────────
 let menu    = ls("menu_w06_v15", DEFAULT_MENU);
-// Dishes taken off the menu. Every device keeps its own saved copy of the menu,
-// so deleting a dish above is not enough: drop it from the saved copy too.
-// (Resetting the copy instead would wipe price edits made on the staff tablet.)
-const REMOVED_ITEMS = ["m5","m9","m10","f1","f8"];
-menu.forEach(cat=>{ cat.items = cat.items.filter(i=>!REMOVED_ITEMS.includes(i.id)); });
-// Same for new dishes: add any that the saved copy does not have yet, in menu order.
-DEFAULT_MENU.forEach(def=>{
-  const cat = menu.find(c=>c.id===def.id);
-  if(!cat || cat===def) return;
-  def.items.forEach((item,n)=>{
-    if(!cat.items.some(i=>i.id===item.id)) cat.items.splice(n, 0, {...item});
-  });
+// Every device keeps its own saved copy of the menu, so changes to DEFAULT_MENU
+// (dishes added, removed, reordered, new extras) would not reach devices that have
+// opened the app before. Always use DEFAULT_MENU, and take only the price and the
+// On/Off switch from the saved copy, because staff edit those on the tablet.
+menu = DEFAULT_MENU.map(cat=>{
+  const old = (menu.find(c=>c.id===cat.id) || {items:[]}).items;
+  return {...cat, items: cat.items.map(item=>{
+    const o = old.find(i=>i.id===item.id);
+    if(!o) return {...item};
+    const kept = {...item, price: typeof o.price==="number" ? o.price : item.price};
+    if(o.avail!==undefined) kept.avail = o.avail;
+    return kept;
+  })};
 });
 let orders  = [];
 let cart    = [];
@@ -737,7 +738,7 @@ function renderMenu(){
             <span style="font-size:16px;font-weight:600;color:#1C1917;line-height:1.3">${item.name}</span>
             ${hasOpt?`<span style="font-size:10px;background:rgba(124,58,237,0.1);color:#7C3AED;border-radius:20px;padding:2px 8px;font-weight:600">options</span>`:""}
           </div>
-          ${item.desc&&item.desc.includes("MOST ORDERED")?'<span style="display:inline-block;background:#FEF9C3;color:#92400E;border:1px solid #FDE68A;border-radius:20px;padding:2px 10px;font-size:10px;font-weight:700;margin-bottom:5px">⭐ Most Ordered</span>':""}${item.desc&&item.desc.includes("Chef")&&item.desc.includes("Signature")?'<span style="display:inline-block;background:#F5F3FF;color:#7C3AED;border:1px solid #DDD6FE;border-radius:20px;padding:2px 10px;font-size:10px;font-weight:700;margin-bottom:5px;margin-left:4px">🏆 Chef Favourite</span>':""}${item.desc&&item.desc.includes("Chef")&&item.desc.includes("Recommendation")?'<span style="display:inline-block;background:#FFF7ED;color:#C4572A;border:1px solid #FED7AA;border-radius:20px;padding:2px 10px;font-size:10px;font-weight:700;margin-bottom:5px">🏆 Chef Recommendation</span>':""}
+          ${item.isNew?'<span style="display:inline-block;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;border-radius:20px;padding:2px 10px;font-size:10px;font-weight:700;margin:0 4px 5px 0">New</span>':""}${item.desc&&item.desc.includes("MOST ORDERED")?'<span style="display:inline-block;background:#FEF9C3;color:#92400E;border:1px solid #FDE68A;border-radius:20px;padding:2px 10px;font-size:10px;font-weight:700;margin-bottom:5px">⭐ Most Ordered</span>':""}${item.desc&&item.desc.includes("Chef")&&item.desc.includes("Signature")?'<span style="display:inline-block;background:#F5F3FF;color:#7C3AED;border:1px solid #DDD6FE;border-radius:20px;padding:2px 10px;font-size:10px;font-weight:700;margin-bottom:5px;margin-left:4px">🏆 Chef Favourite</span>':""}${item.desc&&item.desc.includes("Chef")&&item.desc.includes("Recommendation")?'<span style="display:inline-block;background:#FFF7ED;color:#C4572A;border:1px solid #FED7AA;border-radius:20px;padding:2px 10px;font-size:10px;font-weight:700;margin-bottom:5px">🏆 Chef Recommendation</span>':""}
           ${item.desc?`<div style="font-size:13px;color:#78716C;line-height:1.5;margin-bottom:6px">${item.desc}</div>`:""}
           <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#C4572A">${fmtS(item.price)}</div>
         </div>
