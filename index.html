@@ -395,7 +395,7 @@ input{font-family:'DM Sans',sans-serif;outline:none}
 
 <script>
 // ── CONSTANTS ──────────────────────────────────────────────────────────────────
-const APP_VERSION = "2026-12-18-v34"; // bump on every deploy: lets devices auto-refresh to the latest version
+const APP_VERSION = "2026-12-23-v35"; // bump on every deploy: lets devices auto-refresh to the latest version
 const PAYNOW_UEN = "53155285C";
 const STALL_KEY_PREFIX = "w06";              // localStorage namespace
 const RECOVERY_HOURS = 2;                    // active orders disappear after this
@@ -542,25 +542,20 @@ const DEFAULT_MENU = [
     {id:"m1",name:"Chicken Cutlet",price:5.00,desc:"⭐ MOST ORDERED • Golden crispy chicken cutlet • Served with crispy fries & fresh garden salad • Ready in 10-15 mins",modifiers:[SIDE,SOUP]},
     {id:"m2",name:"Grilled Boneless Chicken Leg",price:5.30,desc:"Tender grilled boneless chicken leg • Creamy mashed potatoes • Rich brown sauce • Fresh garden salad — A complete satisfying meal!",modifiers:[SIDE,SOUP]},
     {id:"m3",name:"Mama Chop",price:5.30,desc:"🏆 Chef's Signature • Tender sliced chicken • Fragrant butter rice • Garden salad • Garlic mayo sauce & melted cheese sauce",modifiers:[SIDE,SOUP]},
-    {id:"m5",name:"Hawaiian Chicken",price:7.00,desc:"🌺 Tropical Favourite • Juicy grilled chicken • Savory turkey ham • Sweet pineapple slices • Creamy mashed potatoes • Melted cheese & signature Texas sauce",modifiers:[SIDE,SOUP]},
     {id:"m6",name:"Korean Sweet Spicy Fried Chicken",price:5.80,desc:"🌶️ Medium Spicy • Crispy fried chicken in sweet & spicy Korean sauce • Served with crispy fries & garden salad",modifiers:[SIDE,SOUP]},
     {id:"m7",name:"Korean Garlic Soya Fried Chicken",price:5.80,desc:"Crispy fried chicken in savory garlic soya glaze • Served with crispy fries & garden salad — Rich umami flavour!",modifiers:[SIDE,SOUP]},
     {id:"m8",name:"Mexican Chicken Cutlet",price:6.00,desc:"Golden crispy chicken cutlet with bold Mexican seasoning • Served with crispy fries & garden salad",modifiers:[SIDE,SOUP]},
-    {id:"m9",name:"Grilled Boneless Chicken Leg with Salad",price:5.30,desc:"Light & healthy • Tender grilled boneless chicken leg • Fresh garden salad — Great for a lighter meal!",modifiers:[SIDE,SOUP]},
-    {id:"m10",name:"Sambal Glazed Chicken Chop",price:6.00,desc:"🌶️ Local Favourite • Tender juicy chicken chop topped with rich and aromatic sambal chili • Paired with fluffy butter rice and garden greens — Perfect local kick!",modifiers:[SIDE,SOUP]},
     {id:"m11",name:"Salted Egg Chicken Cutlet",price:6.20,desc:"Golden Salted Egg Chicken Cutlet • Crispy golden-brown chicken cutlet drizzled with rich creamy salted egg yolk sauce • Served with crunchy golden fries & refreshing side salad",modifiers:[SIDE,SOUP]},
     {id:"m12",name:"Buttermilk Fried Chicken Set",price:5.80,img:"./buttermilk-chicken.jpg",desc:"Golden fried chicken smothered in creamy buttermilk sauce • Served with crispy fries & fresh garden salad",modifiers:[SIDE,SOUP]},
     {id:"v1",name:"Value Chicken Sausage Butter Rice Set",price:3.00,desc:"Great value! • Fragrant butter rice • 2 juicy chicken sausages • Sunny side up egg — Perfect quick meal!"},
     {id:"v2",name:"Value Chicken Sausage Spaghetti Set",price:3.00,desc:"Great value! • Al dente spaghetti in black pepper sauce • 2 juicy chicken sausages — Quick & filling!"},
   ]},
   {id:"c2",name:"Fish Mains",emoji:"🐟",items:[
-    {id:"f1",name:"Grilled Fish with Salad",price:5.50,desc:"Light & healthy • Tender grilled fish fillet • Fresh garden salad — Clean, wholesome eating!",modifiers:[SIDE,SOUP]},
     {id:"f2",name:"Fish & Chips",price:5.30,desc:"⭐ Classic Favourite • Golden crispy fish fillet • Served with crispy fries, fresh salad & tangy tartar sauce",modifiers:[SIDE,SOUP]},
     {id:"f4",name:"Grilled Fish Butter Rice",price:5.50,desc:"Tender grilled fish fillet • Fragrant butter rice • Fresh garden salad • Zesty black pepper sauce",modifiers:[SIDE,SOUP]},
     {id:"f5",name:"Grilled Fish Spaghetti",price:6.80,desc:"Tender grilled fish fillet • Al dente spaghetti • Fresh garden salad • Zesty black pepper sauce — A premium combination!",modifiers:[{id:"sauce",label:"Choose your sauce",required:true,options:[{name:"Mushroom Cream",price:0},{name:"Chicken Bolognese",price:0}]},SIDE,SOUP]},
     {id:"f6",name:"Grilled Fish Cheesy Fries",price:6.30,desc:"Tender grilled fish fillet • Golden cheesy fries • Fresh garden salad • Zesty black pepper sauce — Indulgent & satisfying!",modifiers:[SIDE,SOUP]},
     {id:"f7",name:"Mexican Fish Cutlet",price:6.00,desc:"Golden crispy fish cutlet with bold Mexican seasoning • Served with crispy fries & fresh garden salad",modifiers:[SIDE,SOUP]},
-    {id:"f8",name:"Flame-Grilled Sambal Fish",price:6.00,desc:"🌶️ Local Favourite • Flaky white fish fillet grilled to perfection and coated in a spicy, savory sambal paste • Served with steamed rice and a crisp seasonal salad",modifiers:[SIDE,SOUP]},
     {id:"f9",name:"Sweet & Sour Cocktail Fish Set",price:5.50,desc:"Crunchy breadcrumb-fried fish • Our special sweet & sour cocktail sauce • Served with hot crispy fries & fresh garden salad",modifiers:[SIDE,SOUP]},
     {id:"f10",name:"Mushroom Fish Set (with Egg)",price:6.00,img:"./mushroom-fish.jpg",desc:"Grilled fish in creamy mushroom sauce with fragrant rice and a sunny-side-up egg • Egg included — save 20¢! • Fresh garden salad",modifiers:[SIDE,SOUP]},
     {id:"f11",name:"Golden Fried Dory with Spaghetti",price:6.00,img:"./dory-spaghetti.jpg",desc:"Crispy golden-fried dory fillet with al dente spaghetti & fresh garden salad • Choose your sauce!",modifiers:[{id:"sauce",label:"Choose your spaghetti sauce",required:true,options:[{name:"Mushroom Cream",price:0},{name:"Chicken Bolognese",price:0}]},SIDE,SOUP]},
@@ -601,6 +596,11 @@ const DEFAULT_MENU = [
 ];
 // ── STATE ───────────────────────────────────────────────────────────────────
 let menu    = ls("menu_w06_v15", DEFAULT_MENU);
+// Dishes taken off the menu. Every device keeps its own saved copy of the menu,
+// so deleting a dish above is not enough: drop it from the saved copy too.
+// (Resetting the copy instead would wipe price edits made on the staff tablet.)
+const REMOVED_ITEMS = ["m5","m9","m10","f1","f8"];
+menu.forEach(cat=>{ cat.items = cat.items.filter(i=>!REMOVED_ITEMS.includes(i.id)); });
 let orders  = [];
 let cart    = [];
 let curCat  = 0;
